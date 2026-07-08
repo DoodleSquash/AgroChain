@@ -69,6 +69,17 @@ app.get('/health', async (req: Request, res: Response) => {
   }
 });
 
+app.get('/api/ping', async (req: Request, res: Response) => {
+  try {
+    await prisma.user.findFirst({
+      select: { id: true }
+    });
+    res.json({ status: 'ok' });
+  } catch (error) {
+    res.status(500).json({ status: 'error', error: String(error) });
+  }
+});
+
 // Socket.io for Real-time Chat
 io.on('connection', (socket) => {
   console.log('A user connected:', socket.id);
