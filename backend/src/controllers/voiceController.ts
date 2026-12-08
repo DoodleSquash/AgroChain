@@ -89,11 +89,12 @@ export const handleVoiceIntent = async (req: Request, res: Response) => {
             'Authorization': `Bearer ${key}`
           },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
+                       model: 'openai/gpt-oss-120b',
             messages,
             response_format: { type: "json_object" },
             temperature: 0.4,
-            max_tokens: 600
+            reasoning_effort: 'low',
+            max_tokens: 1500
           })
         });
 
