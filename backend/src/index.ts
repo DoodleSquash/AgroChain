@@ -29,7 +29,8 @@ const io = new Server(server, {
 const port = process.env.PORT || 5000;
 
 app.use((req, _res, next) => {
-  req.url = req.url.replace(/^\/_\/backend/, '') || '/';
+  const stripped = req.url.replace(/^\/_\/backend(?=\/|\?|$)/, '');
+  req.url = stripped.startsWith('?') ? `/${stripped}` : stripped || '/';
   next();
 });
 
@@ -97,7 +98,7 @@ io.on('connection', (socket) => {
   socket.on('send_message', async (data) => {
     try {
       const { chat_id, sender_id, content, image_url } = data;
-      
+
       const message = await prisma.message.create({
         data: {
           chat_id,
