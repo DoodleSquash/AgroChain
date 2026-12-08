@@ -28,6 +28,11 @@ const io = new Server(server, {
 
 const port = process.env.PORT || 5000;
 
+app.use((req, _res, next) => {
+  req.url = req.url.replace(/^\/_\/backend/, '') || '/';
+  next();
+});
+
 app.use(morgan('dev'));
 app.use(cors());
 app.use(express.json());
